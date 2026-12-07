@@ -1153,7 +1153,7 @@ function getFilteredTherapists() {
     const matchesModalities = !state.filters.modalities.length
       || (therapist.modalities || []).some((item) => state.filters.modalities.includes(item));
     const matchesSpecialties = !state.filters.specialties.length
-      || normalizeSpecialties(therapist.specialties).some((item) => state.filters.specialties.includes(item));
+      || state.filters.specialties.every((selectedSpecialty) => normalizeSpecialties(therapist.specialties).includes(selectedSpecialty));
     const matchesLanguages = !state.filters.languages.length
       || state.filters.languages.some((language) => matchesLanguageFilter(therapist.languages, language));
     const matchesTherapyTypes = !state.filters.therapyTypes.length
