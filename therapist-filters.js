@@ -1402,8 +1402,7 @@ window.THERAPIST_FILTER_DATA = [
         ],
         "population": [
             "Individuals",
-            "Adults",
-            "Teens (13-17)"
+            "Adults"
         ],
         "modalities": [
             "CBT",
