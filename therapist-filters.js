@@ -1259,7 +1259,7 @@ window.THERAPIST_FILTER_DATA = [
         ],
         "modalities": [
             "Cognitive Behavioral Therapy (CBT)",
-            "Eye Movement Desensitization (EMDR)",
+            "EMDR",
             "Child & Adolescent Therapy",
             "Somatic Therapy",
             "Family Systems Therapy",
