@@ -1256,13 +1256,15 @@ window.THERAPIST_FILTER_DATA = [
             "Families",
             "Adults",
             "Teens (13-17)",
-            "Children (5-12)"
         ],
         "modalities": [
-            "CBT",
-            "EMDR",
-            "Internal Family Systems (IFS)",
-            "Somatic"
+            "Cognitive Behavioral Therapy (CBT)",
+            "Eye Movement Desensitization (EMDR)",
+            "Child & Adolescent Therapy",
+            "Somatic Therapy",
+            "Family Systems Therapy",
+            "Mindfulness-Based Therapy",
+            "Trauma-Focused Therapy"
         ],
         "identityProfileNames": [
             "Arya Yarpezeshkan"
@@ -1281,18 +1283,12 @@ window.THERAPIST_FILTER_DATA = [
             }
         },
         "specialties": [
-            "Anxiety",
-            "ADHD",
-            "Autism Spectrum",
-            "Bipolar / Manic",
-            "Divorce",
-            "Domestic Violence",
-            "Eating Disorders",
-            "Grief",
-            "LGBTQ",
-            "Men's Issues",
-            "Personality Disorders",
-            "PTSD"
+            "Anxiety & Stress",
+            "Trauma & PTSD",
+            "ADHD / Executive Function",
+            "Depression",
+            "Grief & Loss",
+            "Autism Spectrum"
         ]
     },
     {
@@ -2230,7 +2226,8 @@ window.THERAPIST_FILTER_DATA = [
             "Art Therapy",
             "CBT",
             "DBT",
-            "Person- Centered"
+            "Psychodynamic Therapy",
+            "Mindfulness-Based Therapy"
         ],
         "identityProfileNames": [
             "Gabriella Tlatelpa"
@@ -2257,7 +2254,8 @@ window.THERAPIST_FILTER_DATA = [
             "Autism Spectrum",
             "Depression",
             "Self-Doubt",
-            "Women's Issues"
+            "Women's Issues",
+            "Workplace Burnout"
         ]
     },
     {
