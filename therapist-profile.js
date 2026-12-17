@@ -18,12 +18,10 @@ const SPECIALTY_GROUPS = { "Mood, anxiety & mental health": ["Anxiety", "Bipolar
 const SPECIALTY_CATEGORY_ALIASES = { "Schizo": "Schizophrenia", "Bariatric Ass.": "Bariatric", "Body Dysmporphia": "Body Dysmorphia", "Chemical Dep.": "Chemical Dependency", "Cultural Ethnic": "Cultural / Ethnic Concerns", "Drug Addiction/Alcoholism": "Drug Addiction / Alcoholism", "Eating Disorder": "Eating Disorders", "Mens Issues": "Men's Issues", "Tramatic Injury": "Traumatic Injury", "Autism Spectrum Disorder": "Autism Spectrum", "Bariatric Support": "Bariatric", "Bipolar Disorder": "Bipolar / Manic", "Body Dysmorphic Disorder": "Body Dysmorphia", "Disability-related Concerns": "Disabilities", "End-of-Life Support": "End of Life", "Gambling Addiction": "Gambling", "Older Adults": "Geriatrics", "Grief / Loss": "Grief", "High-Risk Behaviors": "High Risk", "Hoarding Disorder": "Hoarding", "LGBTQ+ Support": "LGBTQ", "Post-Traumatic Stress Disorder": "PTSD", "Substance Use": "Drug Addiction / Alcoholism", "Women’s Issues": "Women's Issues" };
 const MODALITY_CHOICES = ["Art Therapy", "Brain Spotting", "CBT", "Christian Counseling", "DBT", "EMDR", "Exposure Therapy", "Exposure Therapy (Narrative)", "Dance/ Movement Therapy", "Internal Family Systems (IFS)", "Music Therapy", "Person- Centered", "Play Therapy", "Somatic"];
 function normalizeSpecialties(values) {
-  const allowed = Object.values(SPECIALTY_GROUPS).flat();
   return [...new Set((values || []).flatMap(raw => {
     const trimmed = String(raw).trim();
     const direct = SPECIALTY_CATEGORY_ALIASES[trimmed] || trimmed;
-    if (allowed.includes(direct)) return [direct];
-    return legacyNormalizeSpecialties([trimmed]).map(value => SPECIALTY_CATEGORY_ALIASES[value] || value).filter(value => allowed.includes(value));
+    return legacyNormalizeSpecialties([direct]).map(value => SPECIALTY_CATEGORY_ALIASES[value] || value);
   }))];
 }
 function normalizeModalities(values) {

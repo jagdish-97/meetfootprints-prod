@@ -4377,6 +4377,58 @@ window.THERAPIST_FILTER_DATA = [
         ]
     },
     {
+        "name": "Ashwayna Williams",
+        "state": "NY",
+        "sessionFormat": [
+            "Virtual"
+        ],
+        "population": [
+            "Individuals",
+            "Couples",
+            "Families",
+            "Adults",
+            "Teens (13-17)"
+        ],
+        "modalities": [
+            "CBT",
+            "Person- Centered",
+            "Psychodynamic Therapy",
+            "Couples therapy",
+            "Relationship Therapy",
+            "Group Therapy",
+            "Trauma - Focused Therapy",
+            "Mindfulness - Based Therapy",
+            "Family Systems Therapy"
+        ],
+        "identityProfileNames": [
+            "Ashwayna Williams"
+        ],
+        "identifiesAs": {
+            "pronouns": "She/Her",
+            "ethnicity": [
+                "Black"
+            ],
+            "faith": [
+                "Christian",
+                "Spiritual"
+            ],
+            "lgbtq": false,
+            "publicDisplay": {
+                "ethnicity": true,
+                "faith": true,
+                "pronouns": true
+            }
+        },
+        "specialties": [
+            "Anxiety",
+            "Depression",
+            "LGBTQ",
+            "Parenting",
+            "Self-Doubt",
+            "Women's Issues"
+        ]
+    },
+    {
         "name": "Ahmbria Garner",
         "state": "NY",
         "sessionFormat": [
