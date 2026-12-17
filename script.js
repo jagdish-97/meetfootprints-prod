@@ -2,12 +2,10 @@ const SPECIALTY_GROUPS = { "Mood, anxiety & mental health": ["Anxiety", "Bipolar
 const SPECIALTY_CATEGORY_ALIASES = { "Schizo": "Schizophrenia", "Bariatric Ass.": "Bariatric", "Body Dysmporphia": "Body Dysmorphia", "Chemical Dep.": "Chemical Dependency", "Cultural Ethnic": "Cultural / Ethnic Concerns", "Drug Addiction/Alcoholism": "Drug Addiction / Alcoholism", "Eating Disorder": "Eating Disorders", "Mens Issues": "Men's Issues", "Tramatic Injury": "Traumatic Injury", "Autism Spectrum Disorder": "Autism Spectrum", "Bariatric Support": "Bariatric", "Bipolar Disorder": "Bipolar / Manic", "Body Dysmorphic Disorder": "Body Dysmorphia", "Disability-related Concerns": "Disabilities", "End-of-Life Support": "End of Life", "Gambling Addiction": "Gambling", "Older Adults": "Geriatrics", "Grief / Loss": "Grief", "High-Risk Behaviors": "High Risk", "Hoarding Disorder": "Hoarding", "LGBTQ+ Support": "LGBTQ", "Post-Traumatic Stress Disorder": "PTSD", "Substance Use": "Drug Addiction / Alcoholism", "Women’s Issues": "Women's Issues" };
 const MODALITY_CHOICES = ["Art Therapy", "Brain Spotting", "CBT", "Christian Counseling", "DBT", "EMDR", "Exposure Therapy", "Exposure Therapy (Narrative)", "Dance/ Movement Therapy", "Internal Family Systems (IFS)", "Music Therapy", "Person- Centered", "Play Therapy", "Somatic"];
 function normalizeSpecialties(values) {
-  const allowed = Object.values(SPECIALTY_GROUPS).flat();
   return [...new Set((values || []).flatMap(raw => {
     const trimmed = String(raw).trim();
     const direct = SPECIALTY_CATEGORY_ALIASES[trimmed] || trimmed;
-    if (allowed.includes(direct)) return [direct];
-    return legacyNormalizeSpecialties([trimmed]).map(value => SPECIALTY_CATEGORY_ALIASES[value] || value).filter(value => allowed.includes(value));
+    return legacyNormalizeSpecialties([direct]).map(value => SPECIALTY_CATEGORY_ALIASES[value] || value);
   }))];
 }
 function normalizeModalities(values) {
@@ -655,7 +653,7 @@ function applyFilterOverlay(therapist) {
     ...therapist,
     ...identityFilterFields(therapist.name),
     summary: [therapist.summary, overlay && overlay.populationNote].filter(Boolean).join(" "),
-    specialties: normalizeSpecialties(Array.isArray(overlay?.specialties) ? overlay.specialties : therapist.specialties),
+    specialties: normalizeSpecialties(therapist.specialties && therapist.specialties.length ? therapist.specialties : (Array.isArray(overlay?.specialties) ? overlay.specialties : [])),
     faithIntegrated: (findPublicIdentityRecord(therapist.name)?.modalities || []).includes("Christian Counseling") ? ["Offers faith-integrated therapy"] : [],
     location: therapist.location || (overlay && overlay.state) || "",
     locations: [...new Set([therapist.location, overlay && overlay.state].filter(Boolean))],
@@ -964,6 +962,14 @@ function createCheckboxFragment(groupKey, values) {
       const options = document.createElement("div"); options.className = "filter-options";
       options.appendChild(createCheckboxFragment("specialtyChoices", choices.filter(value => values.includes(value)))); fieldset.appendChild(options); fragment.appendChild(fieldset);
     });
+    const grouped = new Set(Object.values(SPECIALTY_GROUPS).flat());
+    const customOptions = values.filter(value => !grouped.has(value));
+    if (customOptions.length) {
+      const fieldset = document.createElement("fieldset"); fieldset.className = "specialty-subgroup";
+      const legend = document.createElement("legend"); legend.textContent = "Other specialties"; fieldset.appendChild(legend);
+      const options = document.createElement("div"); options.className = "filter-options";
+      options.appendChild(createCheckboxFragment("specialtyChoices", customOptions)); fieldset.appendChild(options); fragment.appendChild(fieldset);
+    }
     return fragment;
   }
   values.forEach(value => {
