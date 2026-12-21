@@ -8,6 +8,58 @@
  */
 window.THERAPIST_FILTER_DATA = [
     {
+        "name": "Anna Jones",
+        "state": "NY",
+        "sessionFormat": [
+            "Virtual"
+        ],
+        "population": [
+            "Adults",
+            "Teens (13-17)"
+        ],
+        "modalities": [
+            "CBT",
+            " Psychodynamic Therapy",
+            " Acceptance & Commitment Therapy (ACT)",
+            " Trauma-Focused Therapy",
+            "Mindfulness-Based Therapy",
+            "Art Therapy",
+            " Motivational Interviewing",
+            " Couples / Relationship Therapy",
+            " Group Therapy ",
+            "Solution-Focused Brief Therapy",
+            "Somatic Therapy",
+            "Child & Adolescent Therapy",
+            "Grief & Bereavement Counseling",
+            "Yoga",
+            "Sound Healing",
+            "Ancestral Modalities",
+            "Prenatal Yoga",
+            "Perimenapausal support",
+        ],
+        "identityProfileNames": [
+            "Anna Jones"
+        ],
+        "identifiesAs": {
+            "pronouns": "She/They",
+            "ethnicity": [
+                "Black / African American",
+                "Native American / Alaska Native"
+            ],
+            "faith": [
+                "Christian"
+            ],
+            "lgbtq": false,
+            "publicDisplay": {
+                "ethnicity": true,
+                "faith": true,
+                "pronouns": true
+            }
+        },
+        "specialties": [
+        ]
+    },
+    {
         "name": "Amanda Mireles",
         "state": "NY",
         "sessionFormat": [
