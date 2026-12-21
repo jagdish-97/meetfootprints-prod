@@ -1066,16 +1066,13 @@ window.THERAPIST_FILTER_DATA = [
             "Virtual"
         ],
         "population": [
-            "Individuals",
-            "Families",
             "Adults",
             "Teens (13-17)"
         ],
         "modalities": [
             "CBT",
-            "Exposure Therapy",
-            "Person- Centered",
-            "Play Therapy"
+            "Motivational Interviewing",
+            "Child & Adolescent Therapy",
         ],
         "identityProfileNames": [
             "Adeola Augustin"
@@ -1087,7 +1084,6 @@ window.THERAPIST_FILTER_DATA = [
             ],
             "faith": [
                 "Christian",
-                "Spiritual"
             ],
             "lgbtq": false,
             "publicDisplay": {
@@ -1097,17 +1093,6 @@ window.THERAPIST_FILTER_DATA = [
             }
         },
         "specialties": [
-            "Anxiety",
-            "ADHD",
-            "Depression",
-            "Domestic Violence",
-            "Eating Disorders",
-            "LGBTQ",
-            "Parenting",
-            "PTSD",
-            "Postpartum",
-            "Self-Doubt",
-            "Self Harm"
         ]
     },
     {
